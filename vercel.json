@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/((?!demo).*)", "destination": "https://simgentic-ncjsexnwpeaby.azurewebsites.net/$1", "permanent": false }
+  ]
+}
