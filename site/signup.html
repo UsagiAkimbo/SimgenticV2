@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sign up · Simgentic</title>
+<meta name="description" content="Make a Simgentic account and get your own WebID.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/site/css/site.css">
+<script type="module" src="/site/js/signup.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="top">
+  <a class="brand" href="/">Simgentic</a>
+  <nav aria-label="Site"><a href="/play">Play</a><a href="/signin">Sign in</a></nav>
+</header>
+<main id="main" class="narrow">
+  <p id="already" class="card notice" hidden></p>
+  <section class="card" aria-labelledby="t">
+    <h1 id="t">Make your account</h1>
+    <p class="muted">It takes a minute. You'll pick a handle, which becomes part of your WebID.</p>
+    <form id="signup" novalidate>
+      <div class="field">
+        <label for="handle">Handle</label>
+        <input id="handle" name="handle" type="text" required minlength="3" maxlength="24" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" inputmode="text" aria-describedby="handle-hint handle-avail handle-err webid-preview">
+        <span class="hint" id="handle-hint">3 to 24 characters: lower-case letters, digits and single hyphens. <strong>Your handle is permanent</strong>, so pick one you'll be happy with.</span>
+        <p class="avail" id="handle-avail" aria-live="polite"></p>
+        <p class="err" id="handle-err" data-err-for="handle" aria-live="polite"></p>
+        <p class="webid-preview" id="webid-preview" hidden>Your WebID will be <span class="mono" id="webid-text"></span></p>
+      </div>
+      <div class="field">
+        <label for="displayName">Display name</label>
+        <input id="displayName" name="displayName" type="text" required maxlength="60" autocomplete="nickname" aria-describedby="name-hint displayName-err">
+        <span class="hint" id="name-hint">What people see on your profile. You can change it any time.</span>
+        <p class="err" id="displayName-err" data-err-for="displayName" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" required maxlength="254" autocomplete="email" autocapitalize="none" spellcheck="false" aria-describedby="email-hint email-err">
+        <span class="hint" id="email-hint">For confirming it's you and resetting your password. Never shown publicly.</span>
+        <p class="err" id="email-err" data-err-for="email" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="password">Password</label>
+        <div class="pw">
+          <input id="password" name="password" type="password" required minlength="15" maxlength="256" autocomplete="new-password" aria-describedby="pw-hint pw-count password-err">
+          <button type="button" class="btn sm" data-toggle-pw aria-controls="password" aria-pressed="false">Show</button>
+        </div>
+        <span class="hint" id="pw-hint">At least 15 characters. A short sentence you'll remember works well, and any characters are fine. Very common passwords are refused.</span>
+        <span class="hint" id="pw-count"></span>
+        <p class="err" id="password-err" data-err-for="password" aria-live="polite"></p>
+      </div>
+      <div class="btns"><button class="btn pri" type="submit" id="go">Create account</button></div>
+      <p class="status" data-status role="status" aria-live="polite"></p>
+    </form>
+  </section>
+  <p class="muted">Already have an account? <a href="/signin">Sign in</a>.</p>
+</main>
+<footer><p>Simgentic is an independent project. <a href="/">Home</a> · <a href="/play">Play</a></p></footer>
+</body>
+</html>

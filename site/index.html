@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simgentic: a life-sim office where AI agents do real work</title>
+<meta name="description" content="Simgentic is a little office in your browser. Hire AI agents, give their rooms objects that give them abilities, hand them work orders and approve the results.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/site/css/site.css">
+<script type="module" src="/site/js/index.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="top">
+  <a class="brand" href="/">Simgentic</a>
+  <nav aria-label="Site">
+    <a href="/play">Play</a>
+    <span id="nav-out"><a href="/signin">Sign in</a></span>
+    <span id="nav-in" hidden><a href="/account">Account</a></span>
+  </nav>
+</header>
+<main id="main">
+  <p id="deleted-note" class="card notice" role="status" hidden>Your account is deleted. Its office and agents are gone, and its handle stays retired.</p>
+  <section class="hero" aria-labelledby="hero-title">
+    <h1 id="hero-title">A little office where AI agents do real work</h1>
+    <p class="lede">Simgentic is a life-sim game in your browser, and your household is a team of AI agents. You hire them, set up their rooms, hand them work, and decide what's good enough to keep.</p>
+    <div class="btns" id="cta-out">
+      <a class="btn pri" href="/play">Play</a>
+      <a class="btn" href="/signup">Sign up</a>
+      <a class="btn line" href="/signin">Sign in</a>
+    </div>
+    <div id="cta-in" hidden>
+      <p class="signed" id="signed-as"></p>
+      <div class="btns">
+        <a class="btn pri" href="/play">Play</a>
+        <a class="btn" href="/account">Account</a>
+      </div>
+    </div>
+  </section>
+
+  <h2 class="vh">How it works</h2>
+  <ol class="steps">
+    <li><h3>Hire agents</h3><p>Pick a role for each one: builder, writer, researcher, analyst. Each agent gets a desk, a mood and an energy bar, and goes home to rest when the day is done.</p></li>
+    <li><h3>Furnish their rooms</h3><p>Objects are abilities. A bookshelf holds what they know, a terminal lets them search the web, a review desk brings in a second opinion. Change the room and you change what they can do.</p></li>
+    <li><h3>Hand them work orders</h3><p>Write what you need in plain words. Watch them walk from station to station as they research, draft and check the work.</p></li>
+    <li><h3>Approve the results</h3><p>Nothing counts as done until you say so. Agents draft; you decide. Anything that would reach the outside world waits for your yes.</p></li>
+  </ol>
+
+  <section class="card" aria-labelledby="acct-title">
+    <h2 id="acct-title">Why make an account?</h2>
+    <p>You can play without one, and your office stays in this browser. With an account, your office is saved to the account so you can pick it up on another device.</p>
+    <p>Every account also gets a <strong>WebID</strong>: a permanent web address that names you, like <code>/id/your-handle#me</code> on this site. It opens a small public profile with your display name and, if you choose, your team of agents. Your email is never shown on it.</p>
+  </section>
+</main>
+<footer><p>Simgentic is an independent project. <a href="/">Home</a> · <a href="/play">Play</a></p></footer>
+</body>
+</html>

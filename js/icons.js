@@ -1,0 +1,91 @@
+// Simgentic 0.1 — original inline SVG line icons (24x24, currentColor stroke).
+// Usage: el.innerHTML = icon('order', 18);
+
+const P = {
+  play:      '<path d="M8 5.5v13l10.5-6.5z"/>',
+  pause:     '<path d="M8.5 5.5v13M15.5 5.5v13"/>',
+  fast:      '<path d="M4 6.5v11l7.5-5.5zM12.5 6.5v11l7.5-5.5z"/>',
+  faster:    '<path d="M2.5 7.5v9l5.5-4.5zM9.5 7.5v9l5.5-4.5zM16 7.5v9l5.5-4.5z"/>',
+  live:      '<path d="M4 11l8-6.5 8 6.5M6 9.5V19h12V9.5M10 19v-5h4v5"/>',
+  buy:       '<path d="M5.5 8h13l-1 12.5h-11zM9 10V7a3 3 0 0 1 6 0v3"/>',
+  build:     '<path d="M6.5 13.5 14 6M11.5 3.5l2-2 5 5-2 2zM3 15h18v6H3zM3 18h18M8 15v3M15 15v3M11.5 18v3M18 18v3"/>',
+  hire:      '<circle cx="9.5" cy="8" r="3.5"/><path d="M3 20a6.5 6.5 0 0 1 13 0M19 8v6M16 11h6"/>',
+  agent:     '<rect x="5" y="7" width="14" height="11" rx="4"/><path d="M12 7V4.5M9.5 11.5v1.5M14.5 11.5v1.5M10 15.5h4"/><circle cx="12" cy="3.5" r="1"/>',
+  needs:     '<path d="M12 20s-7.5-4.5-7.5-10A3.9 3.9 0 0 1 12 7.6 3.9 3.9 0 0 1 19.5 10c0 5.5-7.5 10-7.5 10z"/><path d="M6.5 12.5h3l1-2 2 4 1.2-2h3.8"/>',
+  energy:    '<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6z"/>',
+  memory:    '<path d="M5 4.5h11a2 2 0 0 1 2 2V20H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h11M10 4.5v6l2-1.5 2 1.5v-6"/>',
+  practice:  '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+  teamwork:  '<circle cx="8.5" cy="8.5" r="3"/><circle cx="16" cy="9.5" r="2.5"/><path d="M3 19.5a5.5 5.5 0 0 1 11 0M15.5 14.3a4.5 4.5 0 0 1 5.5 4.4"/>',
+  mood:      '<circle cx="12" cy="12" r="8.5"/><path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5v1M15 9.5v1"/>',
+  order:     '<rect x="5" y="4.5" width="14" height="16.5" rx="2"/><rect x="9" y="2.5" width="6" height="3.5" rx="1"/><path d="M9 10.5h6M9 14h6M9 17.5h3.5"/>',
+  meeting:   '<rect x="5" y="10" width="14" height="5" rx="1.5"/><circle cx="8" cy="6.5" r="1.8"/><circle cx="16" cy="6.5" r="1.8"/><circle cx="12" cy="19" r="1.8"/><path d="M7 15v3M17 15v3"/>',
+  breakroom: '<path d="M5 9h11v5.5A4.5 4.5 0 0 1 11.5 19h-2A4.5 4.5 0 0 1 5 14.5z"/><path d="M16 10.5h1.5a2.3 2.3 0 0 1 0 4.6H16"/><path d="M8.5 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/>',
+  mic:       '<rect x="9" y="3.5" width="6" height="10.5" rx="3"/><path d="M6 11a6 6 0 0 0 12 0M12 17v3.5M9 20.5h6"/>',
+  question:  '<circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.4a2.5 2.5 0 1 1 3.4 2.4c-.7.3-1 .8-1 1.6v.6M12 16.8h.01"/>',
+  speaker:   '<path d="M4.5 9.5h3.5l4.5-4v13l-4.5-4H4.5z"/><path d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  handshake: '<path d="M2.5 11.5 6 8l3 1.5 3-2 3 2 3-1.5 3.5 3.5M6 8v5l4.5 4.5a1.5 1.5 0 0 0 2.1 0l4.4-4.4V8"/><path d="M10 13.5l1.5 1.5M12.5 12l1.5 1.5"/>',
+  talk:      '<path d="M4.5 5h15v10.5H11l-4.5 4v-4h-2z"/><path d="M8.5 10.2h.01M12 10.2h.01M15.5 10.2h.01"/>',
+  status:    '<path d="M4 17a8 8 0 1 1 16 0M12 17l4-5"/><circle cx="12" cy="17" r="1.2"/>',
+  promote:   '<path d="M7 13l5-5 5 5M7 18l5-5 5 5"/>',
+  demote:    '<path d="M7 6l5 5 5-5M7 11l5 5 5-5"/>',
+  study:     '<path d="M12 6.5C10 5 7 4.5 3.5 5v13c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5v13"/>',
+  move:      '<path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/>',
+  remove:    '<path d="M4.5 6.5h15M9.5 6.5V4h5v2.5M6.5 6.5l1 13.5h9l1-13.5M10 10.5v6M14 10.5v6"/>',
+  info:      '<circle cx="12" cy="12" r="8.5"/><path d="M12 11v5.5M12 7.8v.2"/>',
+  close:     '<path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/>',
+  check:     '<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+  cross:     '<circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/>',
+  warn:      '<path d="M12 4 2.8 19.5h18.4zM12 10v4.5M12 17v.2"/>',
+  bell:      '<path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 1.5h-15zM10 20.5a2 2 0 0 0 4 0"/>',
+  manager:   '<path d="M5 13v-1a7 7 0 0 1 14 0v1M18.5 17.5c0 2-2 3-5 3H12"/><rect x="3.5" y="12.5" width="3.5" height="5" rx="1.2"/><rect x="17" y="12.5" width="3.5" height="5" rx="1.2"/>',
+  link:      '<path d="M10 14a3.5 3.5 0 0 0 5 0l3-3a3.5 3.5 0 0 0-5-5l-1 1M14 10a3.5 3.5 0 0 0-5 0l-3 3a3.5 3.5 0 0 0 5 5l1-1"/>',
+  knowledge: '<path d="M5.5 8.5H16V20H5.5zM8.5 6H18.5v11M11.5 3.5h9.5V14M8 12.5h5.5M8 15.5h5.5"/>',
+  shelf:     '<rect x="4" y="3.5" width="16" height="17" rx="1"/><path d="M4 12h16M7 12V6.5M9.5 12V7.5M12.5 12l1.8-5M7 20.5V15M10 20.5v-4.5M16.5 20.5v-5"/>',
+  terminal:  '<rect x="3" y="4" width="18" height="12.5" rx="1.5"/><path d="M9 20.5h6M12 16.5v4M7 8.5l2.5 2-2.5 2M11.5 12.5h4"/>',
+  board:     '<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M6.5 8h7M6.5 11.5h10M8 16l-2 4.5M16 16l2 4.5"/>',
+  bench:     '<path d="M3 10h18M5 10v10.5M19 10v10.5M5 15.5h14M7.5 10V7h4v3M14.5 9.5l3-3"/><circle cx="18.5" cy="5.5" r="1.6"/>',
+  review:    '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5l5 5M7.8 10.6l2 2 3.6-3.8"/>',
+  cabinet:   '<rect x="5" y="3" width="14" height="18" rx="1.5"/><path d="M5 9h14M5 15h14M10.5 6h3M10.5 12h3M10.5 18h3"/>',
+  coffee:    '<path d="M5 9h11v6.5a4 4 0 0 1-4 4H9a4 4 0 0 1-4-4zM16 11h1.5a2.5 2.5 0 0 1 0 5H16M8.5 3.5c-.8 1 .8 2 0 3M12 3.5c-.8 1 .8 2 0 3"/>',
+  plant:     '<path d="M7.5 14h9l-1.2 6.5H8.7zM12 14V8M12 10C12 6.5 9.5 4.5 6 4.5c0 3.5 2.5 5.5 6 5.5zM12 8.5c0-3 2-5 5.5-5 0 3-2 5-5.5 5z"/>',
+  lamp:      '<path d="M8 3.5h8l2.5 6.5h-13zM12 10v10M8.5 20.5h7"/>',
+  sofa:      '<path d="M5 11V8a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 8v3M3 13a2 2 0 0 1 4 0v2h10v-2a2 2 0 0 1 4 0v5H3zM5 18v2M19 18v2"/>',
+  settings:  '<circle cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="6.5"/><path d="M12 3v2.5M12 18.5V21M3 12h2.5M18.5 12H21M5.6 5.6l1.8 1.8M16.6 16.6l1.8 1.8M18.4 5.6l-1.8 1.8M7.4 16.6l-1.8 1.8"/>',
+  help:      '<circle cx="12" cy="12" r="8.5"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7v.5M12 17v.2"/>',
+  copy:      '<rect x="8.5" y="8.5" width="11" height="11" rx="2"/><path d="M15.5 8.5v-2a2 2 0 0 0-2-2h-7a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h2"/>',
+  upload:    '<path d="M12 15V4M7.5 8.5 12 4l4.5 4.5M4.5 15v3.5a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V15"/>',
+  coin:      '<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>',
+  clock:     '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+  camera:    '<path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.5-2h5L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="12.5" r="3.5"/>',
+  walls:     '<path d="M3 20.5h18M4 20.5V14h16v6.5M8 14v6.5M12 14v6.5M16 14v6.5M4 10.5V9M4 6.5V5h2M9 5h2M14 5h2M18 5h2v1.5M20 9v1.5"/>',
+  sound:     '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/>',
+  mute:      '<path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4zM16 9.5l5 5M21 9.5l-5 5"/>',
+  music:     '<path d="M9 17.5V5.5l10-2v12"/><circle cx="6.5" cy="17.5" r="2.5"/><circle cx="16.5" cy="15.5" r="2.5"/>',
+  menu:      '<path d="M4 7h16M4 12h16M4 17h16"/>',
+  plug:      '<path d="M9 3.5V8M15 3.5V8M6.5 8h11v3a5.5 5.5 0 0 1-11 0zM12 16.5v4"/>',
+  send:      '<path d="M20.5 3.5 3.5 10.5l7 3 3 7zM20.5 3.5l-10 10"/>',
+  spark:     '<path d="M11 3c.6 4 2 5.4 6 6-4 .6-5.4 2-6 6-.6-4-2-5.4-6-6 4-.6 5.4-2 6-6zM18 14.5c.3 1.6.9 2.2 2.5 2.5-1.6.3-2.2.9-2.5 2.5-.3-1.6-.9-2.2-2.5-2.5 1.6-.3 2.2-.9 2.5-2.5z"/>',
+  brief:     '<path d="M6 3h8l4 4v14H6zM14 3v4h4M9 11h6M9 14.5h6M9 18h3.5"/>',
+  restate:   '<path d="M4.5 11a7.5 7.5 0 0 1 13-4.5l2 2M19.5 4v4.5H15M19.5 13a7.5 7.5 0 0 1-13 4.5l-2-2M4.5 20v-4.5H9"/>',
+  premise:   '<path d="M8.5 14.5a6 6 0 1 1 7 0c-.6.5-1 1.2-1 2v1h-5v-1c0-.8-.4-1.5-1-2zM10 20.5h4M12 12.5v-.2M10.5 8.3a1.6 1.6 0 1 1 2.2 1.6c-.5.2-.7.6-.7 1.1"/>',
+  verify:    '<path d="M12 3 4.5 6v5.5c0 4.5 3.2 8 7.5 9.5 4.3-1.5 7.5-5 7.5-9.5V6zM8.5 12l2.5 2.5 4.5-5"/>',
+  approve:   '<circle cx="12" cy="5.5" r="2.5"/><path d="M10.5 8v3.5M13.5 8v3.5M5 11.5h14v4H5zM6.5 19.5h11"/>',
+  done:      '<rect x="3.5" y="4" width="17" height="4.5" rx="1"/><path d="M5 8.5V19a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 19V8.5M10 12.5h4"/>',
+  sun:       '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M18.7 5.3l-1.4 1.4M6.7 17.3l-1.4 1.4"/>',
+  exam:      '<path d="M6 3.5h9l3.5 3.5V20.5H6zM15 3.5V7h3.5M9 11h6M9 14.5h6M9 18h3"/><path d="M17.5 13.5l3 3-4 4H13.5v-3z"/>',
+  diploma:   '<rect x="3" y="5" width="18" height="12" rx="1.5"/><path d="M7 9h10M7 12h6"/><circle cx="16.5" cy="15.5" r="2.2"/><path d="M15.3 17.3 14.5 21l2-1 2 1-.8-3.7"/>',
+  school:    '<path d="M2.5 9 12 4.5 21.5 9 12 13.5zM6.5 11v4.5c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3V11M21.5 9v5.5"/>',
+  moon:      '<path d="M19.5 14.5A8 8 0 0 1 9.5 4.5a8 8 0 1 0 10 10z"/>',
+};
+
+// Fallback for unknown names: a dashed circle, so missing icons are visible but harmless.
+const FALLBACK = '<circle cx="12" cy="12" r="8" stroke-dasharray="3 3"/>';
+
+export const ICON_NAMES = Object.freeze(Object.keys(P));
+
+export function icon(name, size = 20) {
+  const s = Math.max(1, Math.min(512, Number(size) || 20));
+  return `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false" class="ic ic-${P[name] ? name : 'unknown'}">${P[name] || FALLBACK}</svg>`;
+}
+
+export default icon;

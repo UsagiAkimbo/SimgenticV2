@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Your account · Simgentic</title>
+<meta name="description" content="Your Simgentic account: WebID, email, profile and password.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/site/css/site.css">
+<script type="module" src="/site/js/account.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="top">
+  <a class="brand" href="/">Simgentic</a>
+  <nav aria-label="Site"><a href="/play">Play</a><a href="/account" aria-current="page">Account</a><button type="button" id="signout-top">Sign out</button></nav>
+</header>
+<main id="main" class="narrow">
+  <p id="loading" class="card" role="status">Opening your account…</p>
+  <p id="load-err" class="card status bad" role="alert" hidden></p>
+  <div id="acct" hidden>
+    <p id="welcome" class="card notice" role="status" hidden></p>
+    <h1 id="t">Your account</h1>
+
+    <section class="card" aria-labelledby="webid-title">
+      <h2 id="webid-title">Your WebID</h2>
+      <p class="muted small">A permanent web address that names you. Other apps can use it to find your public profile.</p>
+      <div class="webid"><code id="webid"></code><button type="button" class="btn sm" id="copy">Copy</button></div>
+      <p class="small" id="copy-msg" aria-live="polite"></p>
+      <p><a id="profile-link" href="/">See your public profile</a></p>
+      <p class="muted small">Your handle <strong id="handle"></strong> is permanent, because it's part of this address.</p>
+      <p class="muted small">Account number: <code id="account-id"></code>. The site owner uses it to turn on extras for an account; you don't need it to sign in.</p>
+    </section>
+
+    <section class="card" aria-labelledby="email-title">
+      <h2 id="email-title">Email</h2>
+      <p><span id="email" class="mono"></span> <span id="email-badge" class="badge"></span></p>
+      <p class="muted small">Only you can see this. It's for sign-in help and important notes about your account.</p>
+      <form id="verify-form" novalidate hidden>
+        <div class="btns"><button type="submit" class="btn sm" id="resend">Send link again</button></div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="profile-title">
+      <h2 id="profile-title">Profile</h2>
+      <form id="profile" novalidate>
+        <div class="field">
+          <label for="displayName">Display name</label>
+          <input id="displayName" name="displayName" type="text" required maxlength="60" autocomplete="nickname" aria-describedby="displayName-err">
+          <p class="err" id="displayName-err" data-err-for="displayName" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="bio">Bio <span class="counter" id="bio-count" aria-hidden="true"></span></label>
+          <textarea id="bio" name="bio" maxlength="280" rows="3" aria-describedby="bio-hint bio-left bio-err"></textarea>
+          <span class="hint" id="bio-hint">Optional. A line or two about you, up to 280 characters. It's public.</span>
+          <span class="vh" id="bio-left" aria-live="polite"></span>
+          <p class="err" id="bio-err" data-err-for="bio" aria-live="polite"></p>
+        </div>
+        <label class="check" for="showTeam"><input type="checkbox" id="showTeam" name="showTeam" aria-describedby="team-hint"> <span>Show my team on my profile<span class="hint" id="team-hint">Lists each agent's name, role and WebID on your public profile. Off unless you turn it on.</span></span></label>
+        <div class="btns"><button type="submit" class="btn pri" id="save">Save</button></div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="pw-title">
+      <h2 id="pw-title">Change password</h2>
+      <form id="password-form" novalidate>
+        <input class="vh" type="text" id="pw-user" name="username" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+        <div class="field">
+          <label for="current">Current password</label>
+          <input id="current" name="current" type="password" required maxlength="256" autocomplete="current-password" aria-describedby="current-err">
+          <p class="err" id="current-err" data-err-for="current" aria-live="polite"></p>
+        </div>
+        <div class="field">
+          <label for="next">New password</label>
+          <div class="pw">
+            <input id="next" name="next" type="password" required minlength="15" maxlength="256" autocomplete="new-password" aria-describedby="next-hint next-err">
+            <button type="button" class="btn sm" data-toggle-pw aria-controls="current next" aria-pressed="false">Show</button>
+          </div>
+          <span class="hint" id="next-hint">At least 15 characters. Changing it signs out your other devices.</span>
+          <p class="err" id="next-err" data-err-for="next" aria-live="polite"></p>
+        </div>
+        <div class="btns"><button type="submit" class="btn pri" id="pw-go">Change password</button></div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card" aria-labelledby="out-title">
+      <h2 id="out-title">Sign out</h2>
+      <p class="muted small">Signs out this browser. Your office stays saved to your account.</p>
+      <form id="signout-form" novalidate>
+        <div class="btns"><button type="submit" class="btn" id="signout">Sign out</button></div>
+        <p class="status" data-status role="status" aria-live="polite"></p>
+      </form>
+    </section>
+
+    <section class="card danger-zone" aria-labelledby="del-title">
+      <h2 id="del-title">Delete account</h2>
+      <details id="del-details">
+        <summary>I want to delete my account</summary>
+        <div class="warn-box">
+          <p><strong>This can't be undone.</strong> Deleting your account deletes your office, your agents and their work, and your public profile.</p>
+          <p>Your handle <strong id="del-handle"></strong> stays retired, so no one else can ever take it or your WebID. You won't be able to use it again either.</p>
+        </div>
+        <form id="delete-form" novalidate>
+          <input class="vh" type="text" id="del-user" name="username" autocomplete="username" tabindex="-1" aria-hidden="true" readonly>
+          <div class="field">
+            <label for="del-password">Your password, to confirm</label>
+            <input id="del-password" name="password" type="password" required maxlength="256" autocomplete="current-password" aria-describedby="del-password-err">
+            <p class="err" id="del-password-err" data-err-for="password" aria-live="polite"></p>
+          </div>
+          <div class="btns"><button type="submit" class="btn danger" id="del-go">Delete my account for good</button></div>
+          <p class="status" data-status role="status" aria-live="polite"></p>
+        </form>
+      </details>
+    </section>
+  </div>
+</main>
+<footer><p>Simgentic is an independent project. <a href="/">Home</a> · <a href="/play">Play</a></p></footer>
+</body>
+</html>

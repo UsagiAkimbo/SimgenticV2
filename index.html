@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>Simgentic</title>
+<meta name="claude:search" content="Simgentic is a life-sim office game in the browser where AI agents do real work. You hire an agent, furnish its room with objects that give it abilities, hand it work orders and watch it walk from station to station while it works, then approve the result. A meeting room lets you talk with the agents by text or voice and answer their questions; a break room is where they make working agreements. Bright low-poly toy office seen from above, with needs bars, a ring menu and speed controls, in the style of a classic people simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="scene" aria-label="The office, seen from above"></canvas>
+<div id="labels" aria-hidden="true"></div>
+
+<div id="boot"><div class="boot-card"><div class="boot-logo">Simgentic</div><div id="boot-msg">Opening the office…</div><div class="boot-bar"><i id="boot-fill"></i></div></div></div>
+
+<!-- Top left: household (agent portraits) -->
+<div id="household" class="hud"></div>
+
+<!-- Top right: modes and menus -->
+<nav id="modes" class="hud" aria-label="Modes">
+  <button data-mode="live" class="mode on" title="Live mode (1)"></button>
+  <button data-mode="buy" class="mode" title="Buy mode (2)"></button>
+  <button data-mode="build" class="mode" title="Build mode (3)"></button>
+  <button data-mode="hire" class="mode" title="Hire (4)"></button>
+  <span class="sep"></span>
+  <button data-open="meeting" class="mode" title="Meeting room (M)"></button>
+  <button data-open="breakroom" class="mode" title="Break room (B)"></button>
+  <button data-open="manager" class="mode" title="Managers"></button>
+  <button data-open="settings" class="mode" title="Settings"></button>
+  <button data-open="help" class="mode" title="Help"></button>
+</nav>
+
+<!-- Right: notifications -->
+<div id="notes" aria-live="polite"></div>
+
+<!-- Bottom left: the agent panel -->
+<section id="dock" class="hud">
+  <div id="timebar">
+    <div id="clock"><span id="clock-time">9:00 AM</span><span id="clock-day">Mon</span></div>
+    <div id="speeds" role="group" aria-label="Speed">
+      <button data-speed="0" title="Pause (Space)"></button>
+      <button data-speed="1" class="on" title="Play"></button>
+      <button data-speed="2" title="Fast"></button>
+      <button data-speed="3" title="Faster"></button>
+    </div>
+    <button id="funds" title="Claude usage this month"><span id="funds-ico"></span><b id="funds-val">50</b><small id="funds-sub">calls left</small></button>
+  </div>
+  <div id="agentbox">
+    <button id="portrait" title="Agent details"><span id="portrait-init">?</span><i id="portrait-mood"></i></button>
+    <div id="agentinfo">
+      <div id="agent-name">No agent yet</div>
+      <div id="agent-sub">Hire one to get started</div>
+      <div id="needs"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Bottom: catalogs for Buy / Build / Hire -->
+<section id="catalog" class="hud" hidden>
+  <header><h2 id="cat-title">Buy</h2><p id="cat-hint"></p><button class="x" data-close="catalog" aria-label="Close"></button></header>
+  <div id="cat-tabs" class="tabs"></div>
+  <div id="cat-items" class="scroll-row"></div>
+</section>
+
+<!-- Ring menu -->
+<div id="pie" hidden></div>
+
+<!-- Modal panels -->
+<div id="shade" hidden></div>
+<div id="panel" role="dialog" aria-modal="true" hidden><div id="panel-inner"></div></div>
+
+<div id="tip" hidden></div>
+<div id="fps" hidden></div>
+
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profile · Simgentic</title>
+<meta name="description" content="A Simgentic profile.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/site/css/site.css">
+<script type="module" src="/site/js/profile.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="top">
+  <a class="brand" href="/">Simgentic</a>
+  <nav aria-label="Site"><a href="/play">Play</a><a href="/signup">Sign up</a></nav>
+</header>
+<main id="main" class="narrow">
+  <p id="loading" class="card" role="status">Looking up this profile…</p>
+  <section id="missing" class="card" hidden aria-labelledby="missing-title">
+    <h1 id="missing-title">No one has that handle.</h1>
+    <p class="muted">Check the address for a typo. Handles use lower-case letters, digits and hyphens.</p>
+    <p><a class="btn" href="/">Go to the front page</a></p>
+  </section>
+  <p id="load-err" class="card status bad" role="alert" hidden></p>
+  <article id="profile" hidden>
+    <section class="card" aria-labelledby="name">
+      <div class="who">
+        <div class="avatar" id="avatar" aria-hidden="true"></div>
+        <div><h1 id="name"></h1><p class="handle" id="handle"></p></div>
+      </div>
+      <p class="bio" id="bio" hidden></p>
+      <p class="muted small" id="joined"></p>
+      <h2 class="label">WebID</h2>
+      <div class="webid"><code id="webid"></code><button type="button" class="btn sm" id="copy">Copy</button></div>
+      <p class="small" id="copy-msg" aria-live="polite"></p>
+    </section>
+    <section class="card" id="team-card" hidden aria-labelledby="team-title">
+      <h2 id="team-title">Team</h2>
+      <p class="muted small">Agents in this person's office. Each one acts on their behalf and has a WebID of its own.</p>
+      <ul class="team" id="team"></ul>
+      <p class="muted" id="team-empty" hidden>No agents hired yet.</p>
+    </section>
+  </article>
+</main>
+<footer><p>Simgentic is an independent project. <a href="/">Home</a> · <a href="/play">Play</a></p></footer>
+</body>
+</html>

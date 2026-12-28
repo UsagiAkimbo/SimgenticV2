@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Set a new password · Simgentic</title>
+<meta name="description" content="Set a new password for your Simgentic account.">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap">
+<link rel="stylesheet" href="/site/css/site.css">
+<script type="module" src="/site/js/reset.js"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to the main content</a>
+<header class="top">
+  <a class="brand" href="/">Simgentic</a>
+  <nav aria-label="Site"><a href="/signin">Sign in</a></nav>
+</header>
+<main id="main" class="narrow">
+  <section class="card" aria-labelledby="t">
+    <h1 id="t">Set a new password</h1>
+    <p id="no-token" class="status bad" hidden>This page needs the link from your email. If you need a new one, <a href="/forgot">ask for another link</a>.</p>
+    <form id="reset" novalidate>
+      <div class="field">
+        <label for="password">New password</label>
+        <div class="pw">
+          <input id="password" name="password" type="password" required minlength="15" maxlength="256" autocomplete="new-password" aria-describedby="pw-hint password-err">
+          <button type="button" class="btn sm" data-toggle-pw aria-controls="password password2" aria-pressed="false">Show</button>
+        </div>
+        <span class="hint" id="pw-hint">At least 15 characters. A short sentence you'll remember works well.</span>
+        <p class="err" id="password-err" data-err-for="password" aria-live="polite"></p>
+      </div>
+      <div class="field">
+        <label for="password2">New password again</label>
+        <input id="password2" name="password2" type="password" required maxlength="256" autocomplete="new-password" aria-describedby="password2-err">
+        <p class="err" id="password2-err" data-err-for="password2" aria-live="polite"></p>
+      </div>
+      <div class="btns"><button class="btn pri" type="submit" id="go">Save new password</button></div>
+      <p class="status" data-status role="status" aria-live="polite"></p>
+    </form>
+    <div id="done" hidden>
+      <p class="status good" role="status">Your password is changed, and any other devices were signed out.</p>
+      <p><a class="btn pri" href="/signin">Sign in</a></p>
+    </div>
+  </section>
+</main>
+<footer><p>Simgentic is an independent project. <a href="/">Home</a> · <a href="/play">Play</a></p></footer>
+</body>
+</html>
